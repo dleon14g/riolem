@@ -65,7 +65,9 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    // Riolem: hora de Argentina, así "hoy", los demorados, el historial y
+    // el horario de la revisión diaria coinciden con el reloj del taller.
+    'timezone' => env('APP_TIMEZONE', 'America/Argentina/Buenos_Aires'),
 
     /*
     |--------------------------------------------------------------------------

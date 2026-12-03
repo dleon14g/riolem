@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Riolem: máquina de coser sobre tela -->
+  <!-- Tela: onda clara con sombra y rollo a la izquierda -->
+  <path fill="#7ab594" d="M96 462c-30 4-60-2-74-18 46 8 84-2 132-2 96 0 208-4 336-58v34c-96 44-196 54-288 52-38-1-76-6-106-8z"/>
+  <path fill="#a9cdb6" d="M40 436c-2-30 26-48 54-44 130 20 262 22 396-38v48c-128 54-240 58-336 58-44 0-86 -12-114-24z"/>
+  <circle cx="58" cy="424" r="34" fill="#7ab594"/>
+  <circle cx="58" cy="424" r="19" fill="#fefefe"/>
+  <circle cx="58" cy="424" r="9" fill="#7ab594"/>
+  <!-- Máquina (verde oscuro) -->
+  <g fill="#0e4240">
+    <rect x="70" y="352" width="384" height="52" rx="16"/>
+    <rect x="118" y="92" width="336" height="84" rx="34"/>
+    <rect x="356" y="136" width="98" height="240"/>
+    <rect x="118" y="92" width="86" height="150" rx="18"/>
+    <rect x="152" y="240" width="12" height="48"/>
+    <rect x="134" y="288" width="48" height="12" rx="6"/>
+    <rect x="296" y="38" width="30" height="50" rx="6"/>
+    <rect x="288" y="82" width="46" height="10" rx="5"/>
+    <circle cx="464" cy="246" r="44"/>
+  </g>
+  <!-- Detalles en blanco -->
+  <circle cx="464" cy="246" r="20" fill="#fefefe"/>
+  <circle cx="405" cy="248" r="15" fill="#fefefe"/>
+  <rect x="200" y="126" width="150" height="16" rx="8" fill="#fefefe" opacity=".9"/>
+</svg>

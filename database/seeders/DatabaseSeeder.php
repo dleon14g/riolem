@@ -11,15 +11,40 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Usuarios iniciales del sistema Riolem.
+     * ⚠ Cambiar las contraseñas antes de entregar al cliente real.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call(TipoPrendaSeeder::class);
+        $this->call(InsumoSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        User::create([
+            'name' => 'María',
+            'apellido' => 'García',
+            'email' => 'admin@riolem.test',
+            'password' => 'admin1234',
+            'rol' => User::ROL_ADMINISTRADOR,
+            'activo' => true,
+        ]);
+
+        // Usuarios de prueba para verificar roles y permisos.
+        User::create([
+            'name' => 'Rocío',
+            'apellido' => 'García',
+            'email' => 'responsable@riolem.test',
+            'password' => 'responsable1234',
+            'rol' => User::ROL_RESPONSABLE,
+            'activo' => true,
+        ]);
+
+        User::create([
+            'name' => 'Geraldine',
+            'apellido' => 'Cifuentes',
+            'email' => 'operario@riolem.test',
+            'password' => 'operario1234',
+            'rol' => User::ROL_OPERARIO,
+            'activo' => true,
         ]);
     }
 }

@@ -25,10 +25,13 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            'name' => fake()->firstName(),
+            'apellido' => fake()->lastName(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'rol' => User::ROL_OPERARIO,
+            'activo' => true,
             'remember_token' => Str::random(10),
         ];
     }
@@ -40,6 +43,36 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
+        ]);
+    }
+
+    /**
+     * Usuario con rol administrador.
+     */
+    public function administrador(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'rol' => User::ROL_ADMINISTRADOR,
+        ]);
+    }
+
+    /**
+     * Usuario con rol responsable del taller.
+     */
+    public function responsable(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'rol' => User::ROL_RESPONSABLE,
+        ]);
+    }
+
+    /**
+     * Usuario desactivado (sin acceso al sistema).
+     */
+    public function inactivo(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'activo' => false,
         ]);
     }
 }
