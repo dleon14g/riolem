@@ -1,58 +1,207 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="public/img/riolem-logo.svg" alt="Riolem" width="160">
 </p>
 
-## About Laravel
+# Riolem — Sistema de gestión para taller textil
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Riolem es un sistema web para administrar un taller textil: clientes, pedidos, producción, entregas, stock de insumos, alertas automáticas, reportes y notificaciones por Telegram. Está pensado para usarse tanto desde la computadora del taller como desde el celular (diseño *mobile-first*).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Proyecto final de la materia Seminario de Integración Profesional (SIP 2026 — Proyecto 27), desarrollado por **David León**.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Funcionalidades
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Módulo | Qué permite |
+|---|---|
+| **Panel** | Resumen del día: pedidos abiertos, demorados, próximas entregas, alertas activas. |
+| **Clientes** | Alta, baja, modificación y consulta de clientes con su historial de pedidos. |
+| **Pedidos** | Pedidos con varias líneas de prenda, tela elegida por línea, fecha estimada, historial de cambios y cancelación. |
+| **Producción** | Avance de pedidos por estado (pendiente → en producción ⇄ pausado → finalizado → entregado) y registro de observaciones. |
+| **Entregas y agenda** | Registro de entregas y calendario de entregas próximas. |
+| **Tipos de prenda y recetas** | Catálogo de prendas con su receta (metros de tela y avíos por unidad). |
+| **Stock de insumos** | Insumos, stock mínimo, movimientos de ingreso/egreso y **descuento automático** al pasar un pedido a producción (se devuelve si se cancela). |
+| **Alertas** | Detección de stock bajo y pedidos demorados, con revisión diaria automática. |
+| **Notificaciones por Telegram** | Envío de alertas a un grupo de Telegram mediante un bot configurable desde el sistema. |
+| **Reportes** | Estadísticas con gráficos, vista imprimible (PDF desde el navegador) y exportación CSV para Excel. |
+| **Usuarios y roles** | Gestión de usuarios, activación/desactivación, cambio de rol y matriz de permisos. |
+| **Cuenta** | Inicio de sesión, recuperación de contraseña por correo y cambio de contraseña desde el perfil. |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Roles
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Rol | Acceso |
+|---|---|
+| **Administrador** | Todo el sistema, incluidos usuarios, roles, configuración y cierre de alertas. |
+| **Responsable** | Pedidos, clientes, entregas, agenda, stock, tipos de prenda, alertas y reportes. |
+| **Operario** | Panel, consulta de pedidos y producción (no puede marcar pedidos como entregados). |
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Tecnologías
+
+- **PHP 8.3** y **Laravel 13** (MVC)
+- **Blade** + **Bootstrap 5.3** (por CDN, no requiere Node/npm)
+- **MySQL**
+- API de bots de **Telegram**
+- Entorno de desarrollo: Laragon (Windows), Git y GitHub
+
+---
+
+## Instalación local
+
+### Requisitos
+
+- PHP 8.3 o superior
+- Composer
+- MySQL (o MariaDB)
+- Laragon, XAMPP o un entorno equivalente
+
+### Pasos
 
 ```bash
-composer require laravel/boost --dev
+# 1. Clonar el repositorio
+git clone https://github.com/dleon14g/riolem.git
+cd riolem
 
-php artisan boost:install
+# 2. Instalar dependencias
+composer install
+
+# 3. Crear el archivo de entorno y la clave de la aplicación
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+4. Crear una base de datos vacía (por ejemplo `riolem`) y completar en `.env`:
 
-## Contributing
+```env
+APP_NAME=Riolem
+APP_URL=http://riolem.test
+APP_LOCALE=es
+APP_TIMEZONE=America/Argentina/Buenos_Aires
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=riolem
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Code of Conduct
+5. Crear las tablas y cargar los datos iniciales:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan migrate --seed
+```
 
-## Security Vulnerabilities
+6. (Opcional) Cargar datos de demostración (clientes, pedidos, insumos, alertas):
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan db:seed --class=DatosDemoSeeder
+```
 
-## License
+7. Levantar el sistema:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan serve
+```
+
+Con Laragon alcanza con dejar el proyecto en `C:\laragon\www\riolem` y entrar a `http://riolem.test`.
+
+### Usuarios iniciales
+
+El seeder crea estos usuarios para probar los tres roles:
+
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Administrador | `admin@riolem.test` | `admin1234` |
+| Responsable | `responsable@riolem.test` | `responsable1234` |
+| Operario | `operario@riolem.test` | `operario1234` |
+
+Los usuarios de `DatosDemoSeeder` usan la contraseña `demo1234`.
+
+> ⚠️ **Antes de usar el sistema en el taller**, cambiá estas contraseñas (o creá usuarios nuevos con correos reales) y desactivá los de prueba.
+
+---
+
+## Configuración
+
+### Notificaciones por Telegram
+
+Se configuran desde **Más → Configuración** (solo administrador), sin tocar el `.env`:
+
+1. Crear un bot con [@BotFather](https://t.me/BotFather) y copiar el token.
+2. Agregar el bot al grupo del taller y obtener el `chat_id` del grupo.
+3. Cargar token y `chat_id` en Configuración y usar el botón **Probar envío**.
+4. Activar **Enviar notificaciones automáticas**.
+
+El token se guarda cifrado en la base de datos con la `APP_KEY` de la aplicación.
+
+### Revisión automática de alertas
+
+La revisión diaria de stock bajo y pedidos demorados se ejecuta con el *scheduler* de Laravel. La hora se define en Configuración (por defecto, 08:00).
+
+- **En desarrollo:** dejar abierta una terminal con
+  ```bash
+  php artisan schedule:work
+  ```
+- **En producción (Windows):** crear una tarea en el Programador de tareas que ejecute cada 1 minuto, en la carpeta del proyecto:
+  ```bash
+  php artisan schedule:run
+  ```
+
+Para ejecutar la revisión a mano: `php artisan riolem:detectar-alertas`. Las alertas también se recalculan al registrar movimientos de stock, al modificar insumos y al abrir la pantalla de Alertas.
+
+### Correo (recuperación de contraseña)
+
+En desarrollo, con `MAIL_MAILER=log`, los correos se escriben en `storage/logs/laravel.log`. En producción hay que configurar un servidor SMTP, por ejemplo:
+
+```env
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=cuenta@gmail.com
+MAIL_PASSWORD=contraseña_de_aplicacion
+MAIL_FROM_ADDRESS=cuenta@gmail.com
+MAIL_FROM_NAME="Riolem"
+```
+
+---
+
+## Puesta en producción
+
+1. En `.env`: `APP_ENV=production` y `APP_DEBUG=false`.
+2. Configurar el SMTP real y los correos reales de los usuarios.
+3. Cambiar las contraseñas de los usuarios iniciales.
+4. Programar `php artisan schedule:run` cada minuto.
+5. Optimizar la aplicación:
+   ```bash
+   php artisan optimize
+   ```
+
+Si después de cambiar el `.env` o las rutas el sistema no toma los cambios, ejecutar `php artisan optimize:clear`.
+
+---
+
+## Estructura principal
+
+```
+app/
+├── Console/Commands/   Comando de detección de alertas
+├── Http/Controllers/   Controladores por módulo
+├── Http/Middleware/    VerificarRol (permisos por rol)
+├── Http/Requests/      Validaciones de formularios
+├── Models/             Modelos Eloquent
+└── Services/           ConsumoInsumos, DetectorAlertas, GeneradorReportes, TelegramService
+database/
+├── migrations/         Estructura de la base de datos
+└── seeders/            Datos iniciales y de demostración
+resources/views/        Vistas Blade por módulo
+routes/web.php          Rutas y permisos por rol
+routes/console.php      Tareas programadas
+```
+
+---
+
+## Autor
+
+**David León** — SIP 2026, Proyecto 27.
